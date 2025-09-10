@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 2: Time of Day</title>
+    <style>
+        /* Base styling */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            transition: background-color 0.5s ease-in-out;
+        }
+
+        .container {
+            background-color: #fff;
+            margin-top: 60px;
+            padding: 20px 30px;
+            max-width: 420px;
+            width: 90%;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 24px;
+            color: #222;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 16px;
+            margin: 6px 0;
+            color: #333;
+        }
+
+        .message {
+            background-color: #e6f2ff;
+            color: #003366;
+            padding: 10px;
+            margin-top: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        footer {
+            margin-top: 15px;
+            font-size: 12px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!--  Name -->
+        <h1>D'Andre Knight</h1>
+
+        <!-- Course Name -->
+        <h2>COP4813</h2>
+
+        <!-- Major -->
+        <p><strong>Major:</strong> Computer Science</p>
+
+        <!-- Greeting -->
+        <div class="message">
+            Welcome to my dynamic webpage!
+        </div>
+
+        <!-- Time Display -->
+        <p id="timeDisplay" style="margin-top:15px; font-weight: bold;"></p>
+
+        <!-- Footer -->
+        <footer>
+            Last updated: September 10, 2025
+        </footer>
+    </div>
+
+    <script>
+        // Get the current hour
+        const hour = new Date().getHours();
+        const body = document.body;
+        const timeDisplay = document.getElementById("timeDisplay");
+
+        // Set background color and time message based on the hour
+        if (hour >= 6 && hour < 12) {
+            body.style.backgroundColor = "#FFFAE3"; // Morning (light yellow)
+            timeDisplay.textContent = "Good Morning! 🌞";
+        } 
+        else if (hour >= 12 && hour < 18) {
+            body.style.backgroundColor = "#FFE4B5"; // Afternoon (soft orange)
+            timeDisplay.textContent = "Good Afternoon! 🌤️";
+        } 
+        else if (hour >= 18 && hour < 21) {
+            body.style.backgroundColor = "#FFD1DC"; // Evening (light pink)
+            timeDisplay.textContent = "Good Evening! 🌇";
+        } 
+        else {
+            body.style.backgroundColor = "#2C3E50"; // Night (dark blue)
+            timeDisplay.textContent = "Good Night! 🌙";
+            document.querySelector(".container").style.backgroundColor = "#fefefe";
+        }
+    </script>
+</body>
+</html>
